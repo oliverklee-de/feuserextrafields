@@ -17,6 +17,8 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Fixed
 
+- Fix PHPDoc type annotations in the repositories (#1084)
+
 ## 7.1.0: Add support for TYPO3 13LTS and PHP 8.5
 
 ### Added

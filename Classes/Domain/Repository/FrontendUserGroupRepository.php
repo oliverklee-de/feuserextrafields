@@ -18,7 +18,7 @@ class FrontendUserGroupRepository extends Repository implements DirectPersistInt
     /**
      * @param array<int> $uids
      *
-     * @return QueryResultInterface<FrontendUserGroup>
+     * @return QueryResultInterface<int, FrontendUserGroup>
      */
     public function findByUids(array $uids): QueryResultInterface
     {
