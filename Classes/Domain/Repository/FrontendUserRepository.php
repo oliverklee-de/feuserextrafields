@@ -54,7 +54,7 @@ class FrontendUserRepository extends Repository implements DirectPersistInterfac
      * Searches in UID, username, full name, first name, last name, email, company. All search results are
      * substring matches, except for the UID, which is an exact match.
      *
-     * @return QueryResultInterface<FrontendUser>
+     * @return QueryResultInterface<int, FrontendUser>
      */
     public function findBySearchTermInBackendMode(string $searchTerm): QueryResultInterface
     {
