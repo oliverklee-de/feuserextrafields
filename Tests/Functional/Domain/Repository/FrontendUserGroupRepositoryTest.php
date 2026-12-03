@@ -147,9 +147,8 @@ final class FrontendUserGroupRepositoryTest extends FunctionalTestCase
         $groups = $model->getSubgroup();
         self::assertInstanceOf(ObjectStorage::class, $groups);
         self::assertCount(2, $groups);
-        $groupsAsArray = $groups->toArray();
-        self::assertInstanceOf(FrontendUserGroup::class, $groupsAsArray[0]);
-        self::assertInstanceOf(FrontendUserGroup::class, $groupsAsArray[1]);
+        self::assertInstanceOf(FrontendUserGroup::class, $groups->offsetGet(0));
+        self::assertInstanceOf(FrontendUserGroup::class, $groups->offsetGet(1));
     }
 
     #[Test]
