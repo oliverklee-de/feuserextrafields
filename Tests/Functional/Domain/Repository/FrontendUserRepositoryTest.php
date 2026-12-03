@@ -24,6 +24,10 @@ use TYPO3\TestingFramework\Core\Functional\FunctionalTestCase;
 #[CoversClass(DirectPersistTrait::class)]
 final class FrontendUserRepositoryTest extends FunctionalTestCase
 {
+    private const ASSERTIONS_PATH = __DIR__ . '/Assertions/FrontendUserRepository';
+
+    private const FIXTURES_PATH = __DIR__ . '/Fixtures/FrontendUserRepository';
+
     protected array $testExtensionsToLoad = ['oliverklee/feuserextrafields'];
 
     private PersistenceManagerInterface $persistenceManager;
@@ -68,7 +72,7 @@ final class FrontendUserRepositoryTest extends FunctionalTestCase
     #[Test]
     public function findByUidForExistingRecordReturnsModelWithAllScalarData(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/UserWithAllScalarData.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/UserWithAllScalarData.csv');
 
         $model = $this->subject->findByUid(1);
 
@@ -109,7 +113,7 @@ final class FrontendUserRepositoryTest extends FunctionalTestCase
     #[Test]
     public function initializesUserGroupsWithEmptyStorage(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/UserWithAllScalarData.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/UserWithAllScalarData.csv');
 
         $model = $this->subject->findByUid(1);
         self::assertInstanceOf(FrontendUser::class, $model);
@@ -122,7 +126,7 @@ final class FrontendUserRepositoryTest extends FunctionalTestCase
     #[Test]
     public function mapsUserGroupsAssociation(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/UserWithTwoGroups.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/UserWithTwoGroups.csv');
 
         $model = $this->subject->findByUid(1);
         self::assertInstanceOf(FrontendUser::class, $model);
@@ -138,7 +142,7 @@ final class FrontendUserRepositoryTest extends FunctionalTestCase
     #[Test]
     public function initializesImageWithEmptyStorage(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/UserWithAllScalarData.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/UserWithAllScalarData.csv');
 
         $model = $this->subject->findByUid(1);
         self::assertInstanceOf(FrontendUser::class, $model);
@@ -151,7 +155,7 @@ final class FrontendUserRepositoryTest extends FunctionalTestCase
     #[Test]
     public function mapsImageAssociation(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/UserWithImage.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/UserWithImage.csv');
 
         $model = $this->subject->findByUid(1);
         self::assertInstanceOf(FrontendUser::class, $model);
@@ -173,7 +177,7 @@ final class FrontendUserRepositoryTest extends FunctionalTestCase
         $this->subject->add($user);
         $this->subject->persistAll();
 
-        $this->assertCSVDataSet(__DIR__ . '/Assertions/CreatedUser.csv');
+        $this->assertCSVDataSet(self::ASSERTIONS_PATH . '/CreatedUser.csv');
     }
 
     #[Test]
@@ -187,9 +191,9 @@ final class FrontendUserRepositoryTest extends FunctionalTestCase
     #[Test]
     public function findOneByUsernameWithMatchReturnsUserWithTheProvidedUsername(): void
     {
-        $username = 'max';
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/UserWithAllScalarData.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/UserWithAllScalarData.csv');
 
+        $username = 'max';
         $result = $this->subject->findOneByUsername($username);
 
         self::assertInstanceOf(FrontendUser::class, $result);
@@ -199,7 +203,7 @@ final class FrontendUserRepositoryTest extends FunctionalTestCase
     #[Test]
     public function findOneByUsernameWithEmptyUsernameReturnsNullEvenForUserWithEmptyUsername(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/UserWithEmptyUsername.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/UserWithEmptyUsername.csv');
 
         $result = $this->subject->findOneByUsername('');
 
@@ -217,7 +221,7 @@ final class FrontendUserRepositoryTest extends FunctionalTestCase
     #[Test]
     public function existsWithUsernameWithMatchReturnsTrue(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/UserWithAllScalarData.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/UserWithAllScalarData.csv');
 
         $result = $this->subject->existsWithUsername('max');
 
@@ -227,7 +231,7 @@ final class FrontendUserRepositoryTest extends FunctionalTestCase
     #[Test]
     public function existsWithUsernameWithEmptyUsernameReturnsFalseEvenForUserWithEmptyUsername(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/UserWithEmptyUsername.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/UserWithEmptyUsername.csv');
 
         $result = $this->subject->existsWithUsername('');
 
@@ -237,7 +241,7 @@ final class FrontendUserRepositoryTest extends FunctionalTestCase
     #[Test]
     public function willSaveNewUserWithExplicitPidOnTheGivenPage(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/Pages.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/Pages.csv');
         $pageUid = 1;
 
         $user = new FrontendUser();
@@ -246,7 +250,7 @@ final class FrontendUserRepositoryTest extends FunctionalTestCase
         $this->subject->add($user);
         $this->persistenceManager->persistAll();
 
-        $this->assertCSVDataSet(__DIR__ . '/Assertions/CreatedUserOnPage.csv');
+        $this->assertCSVDataSet(self::ASSERTIONS_PATH . '/CreatedUserOnPage.csv');
     }
 
     #[Test]
@@ -260,7 +264,7 @@ final class FrontendUserRepositoryTest extends FunctionalTestCase
     #[Test]
     public function findBySearchTermInBackendModeReturnsResultWithFrontendUser(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/User/findBySearchTermInBackendMode/VisibleUser.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/findBySearchTermInBackendMode/VisibleUser.csv');
 
         $result = $this->subject->findBySearchTermInBackendMode('1234');
 
@@ -271,7 +275,7 @@ final class FrontendUserRepositoryTest extends FunctionalTestCase
     #[Test]
     public function findBySearchTermInBackendModeFindsVisibleUserWithExactMatchingUid(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/User/findBySearchTermInBackendMode/VisibleUser.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/findBySearchTermInBackendMode/VisibleUser.csv');
 
         $result = $this->subject->findBySearchTermInBackendMode('1234');
 
@@ -282,7 +286,7 @@ final class FrontendUserRepositoryTest extends FunctionalTestCase
     #[Test]
     public function findBySearchTermInBackendModeFindsHiddenUserWithExactMatchingUid(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/User/findBySearchTermInBackendMode/HiddenUser.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/findBySearchTermInBackendMode/HiddenUser.csv');
 
         $result = $this->subject->findBySearchTermInBackendMode('1234');
 
@@ -293,7 +297,7 @@ final class FrontendUserRepositoryTest extends FunctionalTestCase
     #[Test]
     public function findBySearchTermInBackendModeIgnoresDeletedUserWithExactMatchingUid(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/User/findBySearchTermInBackendMode/DeletedUser.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/findBySearchTermInBackendMode/DeletedUser.csv');
 
         $result = $this->subject->findBySearchTermInBackendMode('1234');
 
@@ -304,7 +308,7 @@ final class FrontendUserRepositoryTest extends FunctionalTestCase
     #[Test]
     public function findBySearchTermInBackendModeFindsUserOnAnyPage(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/User/findBySearchTermInBackendMode/UserOnPage.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/findBySearchTermInBackendMode/UserOnPage.csv');
 
         $result = $this->subject->findBySearchTermInBackendMode('1234');
 
@@ -315,7 +319,7 @@ final class FrontendUserRepositoryTest extends FunctionalTestCase
     #[Test]
     public function findBySearchTermInBackendModeIgnoresUserWithCompletelyDifferentUid(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/User/findBySearchTermInBackendMode/VisibleUser.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/findBySearchTermInBackendMode/VisibleUser.csv');
 
         $result = $this->subject->findBySearchTermInBackendMode('4567');
 
@@ -325,7 +329,7 @@ final class FrontendUserRepositoryTest extends FunctionalTestCase
     #[Test]
     public function findBySearchTermInBackendModeIgnoresUserSubstringMatchInUid(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/User/findBySearchTermInBackendMode/VisibleUser.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/findBySearchTermInBackendMode/VisibleUser.csv');
 
         $result = $this->subject->findBySearchTermInBackendMode('23');
 
@@ -335,7 +339,7 @@ final class FrontendUserRepositoryTest extends FunctionalTestCase
     #[Test]
     public function findBySearchTermInBackendModeFindsUserWithCaseInsensitiveSubstringMatchOnUserName(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/User/findBySearchTermInBackendMode/VisibleUser.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/findBySearchTermInBackendMode/VisibleUser.csv');
 
         $result = $this->subject->findBySearchTermInBackendMode('ainbo');
 
@@ -346,7 +350,7 @@ final class FrontendUserRepositoryTest extends FunctionalTestCase
     #[Test]
     public function findBySearchTermInBackendModeFindsUserWithCaseInsensitiveSubstringMatchOnFullName(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/User/findBySearchTermInBackendMode/VisibleUser.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/findBySearchTermInBackendMode/VisibleUser.csv');
 
         $result = $this->subject->findBySearchTermInBackendMode('AX');
 
@@ -357,7 +361,7 @@ final class FrontendUserRepositoryTest extends FunctionalTestCase
     #[Test]
     public function findBySearchTermInBackendModeFindsUserWithCaseInsensitiveSubstringMatchOnFirstName(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/User/findBySearchTermInBackendMode/VisibleUser.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/findBySearchTermInBackendMode/VisibleUser.csv');
 
         $result = $this->subject->findBySearchTermInBackendMode('schm');
 
@@ -368,7 +372,7 @@ final class FrontendUserRepositoryTest extends FunctionalTestCase
     #[Test]
     public function findBySearchTermInBackendModeFindsUserWithCaseInsensitiveSubstringMatchOnEmail(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/User/findBySearchTermInBackendMode/VisibleUser.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/findBySearchTermInBackendMode/VisibleUser.csv');
 
         $result = $this->subject->findBySearchTermInBackendMode('zm');
 
@@ -379,7 +383,7 @@ final class FrontendUserRepositoryTest extends FunctionalTestCase
     #[Test]
     public function findBySearchTermInBackendModeFindsUserWithCaseInsensitiveSubstringMatchOnCompany(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/User/findBySearchTermInBackendMode/VisibleUser.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/findBySearchTermInBackendMode/VisibleUser.csv');
 
         $result = $this->subject->findBySearchTermInBackendMode('UME');
 

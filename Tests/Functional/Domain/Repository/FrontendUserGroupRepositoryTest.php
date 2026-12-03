@@ -19,6 +19,10 @@ use TYPO3\TestingFramework\Core\Functional\FunctionalTestCase;
 #[CoversClass(DirectPersistTrait::class)]
 final class FrontendUserGroupRepositoryTest extends FunctionalTestCase
 {
+    private const ASSERTIONS_PATH = __DIR__ . '/Assertions/FrontendUserGroupRepository';
+
+    private const FIXTURES_PATH = __DIR__ . '/Fixtures/FrontendUserGroupRepository';
+
     protected array $testExtensionsToLoad = ['oliverklee/feuserextrafields'];
 
     private FrontendUserGroupRepository $subject;
@@ -59,7 +63,7 @@ final class FrontendUserGroupRepositoryTest extends FunctionalTestCase
     #[Test]
     public function findByUidForExistingRecordReturnsModelWithAllScalarData(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/UserGroupWithAllScalarData.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/UserGroupWithAllScalarData.csv');
 
         $model = $this->subject->findByUid(1);
 
@@ -73,7 +77,7 @@ final class FrontendUserGroupRepositoryTest extends FunctionalTestCase
     #[Test]
     public function findByUidsWithoutMatchesReturnsEmptyArray(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/UserGroupWithAllScalarData.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/UserGroupWithAllScalarData.csv');
 
         $models = $this->subject->findByUids([2]);
 
@@ -83,7 +87,7 @@ final class FrontendUserGroupRepositoryTest extends FunctionalTestCase
     #[Test]
     public function findByUidsForExistingRecordReturnsMatchingModel(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/UserGroupWithAllScalarData.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/UserGroupWithAllScalarData.csv');
 
         $models = $this->subject->findByUids([1]);
 
@@ -96,7 +100,7 @@ final class FrontendUserGroupRepositoryTest extends FunctionalTestCase
     #[Test]
     public function findByUidsFindsRecordsOnAnyPage(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/UserGroupOnPage.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/UserGroupOnPage.csv');
 
         $models = $this->subject->findByUids([1]);
 
@@ -109,7 +113,7 @@ final class FrontendUserGroupRepositoryTest extends FunctionalTestCase
     #[Test]
     public function findByUidsForForPartialMatchesReturnsOnlyTheMatches(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/UserGroupWithAllScalarData.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/UserGroupWithAllScalarData.csv');
 
         $models = $this->subject->findByUids([1, 2]);
 
@@ -122,7 +126,7 @@ final class FrontendUserGroupRepositoryTest extends FunctionalTestCase
     #[Test]
     public function initializesSubGroupsWithEmptyStorage(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/UserGroupWithAllScalarData.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/UserGroupWithAllScalarData.csv');
 
         $model = $this->subject->findByUid(1);
         self::assertInstanceOf(FrontendUserGroup::class, $model);
@@ -135,7 +139,7 @@ final class FrontendUserGroupRepositoryTest extends FunctionalTestCase
     #[Test]
     public function mapsSubgroupAssociation(): void
     {
-        $this->importCSVDataSet(__DIR__ . '/Fixtures/UserGroupWithTwoSubgroups.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/UserGroupWithTwoSubgroups.csv');
 
         $model = $this->subject->findByUid(1);
         self::assertInstanceOf(FrontendUserGroup::class, $model);
@@ -156,6 +160,6 @@ final class FrontendUserGroupRepositoryTest extends FunctionalTestCase
         $this->subject->add($group);
         $this->subject->persistAll();
 
-        $this->assertCSVDataSet(__DIR__ . '/Assertions/CreatedUserGroup.csv');
+        $this->assertCSVDataSet(self::ASSERTIONS_PATH . '/CreatedUserGroup.csv');
     }
 }
