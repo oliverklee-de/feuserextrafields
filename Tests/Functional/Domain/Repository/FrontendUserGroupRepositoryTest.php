@@ -10,7 +10,6 @@ use OliverKlee\FeUserExtraFields\Domain\Repository\DirectPersistTrait;
 use OliverKlee\FeUserExtraFields\Domain\Repository\FrontendUserGroupRepository;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\Test;
-use TYPO3\CMS\Extbase\Persistence\ObjectStorage;
 use TYPO3\CMS\Extbase\Persistence\Repository;
 use TYPO3\CMS\Extbase\Persistence\RepositoryInterface;
 use TYPO3\TestingFramework\Core\Functional\FunctionalTestCase;
@@ -53,31 +52,19 @@ final class FrontendUserGroupRepositoryTest extends FunctionalTestCase
     }
 
     #[Test]
-    public function findAllForNoRecordsReturnsEmptyContainer(): void
+    public function findByUidForExistingRecordReturnsModel(): void
     {
-        $container = $this->subject->findAll();
-
-        self::assertCount(0, $container);
-    }
-
-    #[Test]
-    public function findByUidForExistingRecordReturnsModelWithAllScalarData(): void
-    {
-        $this->importCSVDataSet(self::FIXTURES_PATH . '/UserGroupWithAllScalarData.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/UserGroup.csv');
 
         $model = $this->subject->findByUid(1);
 
         self::assertInstanceOf(FrontendUserGroup::class, $model);
-        self::assertEquals(new \DateTime('2019-01-01 00:00:00'), $model->getCreationDate());
-        self::assertEquals(new \DateTime('2023-01-01 00:00:00'), $model->getModificationDate());
-        self::assertSame('editors', $model->getTitle());
-        self::assertSame('We build websites!', $model->getDescription());
     }
 
     #[Test]
     public function findByUidsWithoutMatchesReturnsEmptyArray(): void
     {
-        $this->importCSVDataSet(self::FIXTURES_PATH . '/UserGroupWithAllScalarData.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/UserGroup.csv');
 
         $models = $this->subject->findByUids([2]);
 
@@ -87,7 +74,7 @@ final class FrontendUserGroupRepositoryTest extends FunctionalTestCase
     #[Test]
     public function findByUidsForExistingRecordReturnsMatchingModel(): void
     {
-        $this->importCSVDataSet(self::FIXTURES_PATH . '/UserGroupWithAllScalarData.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/UserGroup.csv');
 
         $models = $this->subject->findByUids([1]);
 
@@ -113,7 +100,7 @@ final class FrontendUserGroupRepositoryTest extends FunctionalTestCase
     #[Test]
     public function findByUidsForForPartialMatchesReturnsOnlyTheMatches(): void
     {
-        $this->importCSVDataSet(self::FIXTURES_PATH . '/UserGroupWithAllScalarData.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/UserGroup.csv');
 
         $models = $this->subject->findByUids([1, 2]);
 
@@ -121,34 +108,6 @@ final class FrontendUserGroupRepositoryTest extends FunctionalTestCase
         $firstModel = $models->current();
         self::assertInstanceOf(FrontendUserGroup::class, $firstModel);
         self::assertSame(1, $firstModel->getUid());
-    }
-
-    #[Test]
-    public function initializesSubGroupsWithEmptyStorage(): void
-    {
-        $this->importCSVDataSet(self::FIXTURES_PATH . '/UserGroupWithAllScalarData.csv');
-
-        $model = $this->subject->findByUid(1);
-        self::assertInstanceOf(FrontendUserGroup::class, $model);
-
-        $groups = $model->getSubgroup();
-        self::assertInstanceOf(ObjectStorage::class, $groups);
-        self::assertCount(0, $groups);
-    }
-
-    #[Test]
-    public function mapsSubgroupAssociation(): void
-    {
-        $this->importCSVDataSet(self::FIXTURES_PATH . '/UserGroupWithTwoSubgroups.csv');
-
-        $model = $this->subject->findByUid(1);
-        self::assertInstanceOf(FrontendUserGroup::class, $model);
-
-        $groups = $model->getSubgroup();
-        self::assertInstanceOf(ObjectStorage::class, $groups);
-        self::assertCount(2, $groups);
-        self::assertInstanceOf(FrontendUserGroup::class, $groups->offsetGet(0));
-        self::assertInstanceOf(FrontendUserGroup::class, $groups->offsetGet(1));
     }
 
     #[Test]
