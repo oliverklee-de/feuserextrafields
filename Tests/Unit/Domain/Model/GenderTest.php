@@ -38,39 +38,35 @@ final class GenderTest extends UnitTestCase
     }
 
     /**
-     * @return array<non-empty-string, array{0: int|null}>
+     * @return \Iterator<non-empty-string, array{(int | null)}>
      */
-    public static function validGenderDataProvider(): array
+    public static function validGenderDataProvider(): \Iterator
     {
-        return [
-            'not provided' => [Gender::notProvided()],
-            'diverse' => [Gender::diverse()],
-            'female' => [Gender::female()],
-            'male' => [Gender::male()],
-        ];
+        yield 'not provided' => [Gender::notProvided()];
+        yield 'diverse' => [Gender::diverse()];
+        yield 'female' => [Gender::female()];
+        yield 'male' => [Gender::male()];
     }
 
-    #[DataProvider('validGenderDataProvider')]
     #[Test]
+    #[DataProvider('validGenderDataProvider')]
     public function allExistingGendersAreValid(?int $gender): void
     {
         self::assertTrue(Gender::isValidGender($gender));
     }
 
     /**
-     * @return array<non-empty-string, array{0: int}>
+     * @return \Iterator<non-empty-string, array{int}>
      */
-    public static function invalidGenderDataProvider(): array
+    public static function invalidGenderDataProvider(): \Iterator
     {
-        return [
-            'negative' => [-1],
-            'too large' => [100],
-            'unassigned in the middle' => [50],
-        ];
+        yield 'negative' => [-1];
+        yield 'too large' => [100];
+        yield 'unassigned in the middle' => [50];
     }
 
-    #[DataProvider('invalidGenderDataProvider')]
     #[Test]
+    #[DataProvider('invalidGenderDataProvider')]
     public function invalidGenderValuesAreInvalid(int $gender): void
     {
         self::assertFalse(Gender::isValidGender($gender));

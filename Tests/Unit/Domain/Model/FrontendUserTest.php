@@ -614,43 +614,39 @@ final class FrontendUserTest extends UnitTestCase
     }
 
     /**
-     * @return array<non-empty-string, array{0: FrontendUser::STATUS_*}>
+     * @return \Iterator<non-empty-string, array{0: FrontendUser::STATUS_*}>
      */
-    public static function validStatusDataProvider(): array
+    public static function validStatusDataProvider(): \Iterator
     {
-        return [
-            'unknown' => [FrontendUser::STATUS_NONE],
-            'student' => [FrontendUser::STATUS_STUDENT],
-            'job seeking (full time)' => [FrontendUser::STATUS_JOB_SEEKING_FULL_TIME],
-            'working' => [FrontendUser::STATUS_WORKING],
-            'retired' => [FrontendUser::STATUS_RETIRED],
-            'job seeking (part time)' => [FrontendUser::STATUS_JOB_SEEKING_PART_TIME],
-        ];
+        yield 'unknown' => [FrontendUser::STATUS_NONE];
+        yield 'student' => [FrontendUser::STATUS_STUDENT];
+        yield 'job seeking (full time)' => [FrontendUser::STATUS_JOB_SEEKING_FULL_TIME];
+        yield 'working' => [FrontendUser::STATUS_WORKING];
+        yield 'retired' => [FrontendUser::STATUS_RETIRED];
+        yield 'job seeking (part time)' => [FrontendUser::STATUS_JOB_SEEKING_PART_TIME];
     }
 
     /**
      * @param FrontendUser::STATUS_* $status
      */
-    #[DataProvider('validStatusDataProvider')]
     #[Test]
+    #[DataProvider('validStatusDataProvider')]
     public function allStatusConstantsAreValid(int $status): void
     {
         self::assertTrue(FrontendUser::isValidStatus($status));
     }
 
     /**
-     * @return array<non-empty-string, array{0: int}>
+     * @return \Iterator<non-empty-string, array{int}>
      */
-    public static function invalidStatusDataProvider(): array
+    public static function invalidStatusDataProvider(): \Iterator
     {
-        return [
-            'negative' => [-1],
-            'too large' => [6],
-        ];
+        yield 'negative' => [-1];
+        yield 'too large' => [6];
     }
 
-    #[DataProvider('invalidStatusDataProvider')]
     #[Test]
+    #[DataProvider('invalidStatusDataProvider')]
     public function invalidStatusValuesAreInvalid(int $gender): void
     {
         self::assertFalse(FrontendUser::isValidStatus($gender));
@@ -710,23 +706,21 @@ final class FrontendUserTest extends UnitTestCase
     }
 
     /**
-     * @return array<non-empty-string, array{0: string, 1: string, 2: string, 3: string, 4: string}>
+     * @return \Iterator<non-empty-string, array{string, string, string, string, string}>
      */
-    public static function displayNameDataProvider(): array
+    public static function displayNameDataProvider(): \Iterator
     {
-        return [
-            'full name only' => ['Don Juan', '', '', '', 'Don Juan'],
-            'first name only' => ['', 'Don', '', '', 'Don'],
-            'last name only' => ['', '', 'Juan', '', 'Juan'],
-            'full and first and last name' => ['Don Juan', 'Don', 'Juan', '', 'Don Juan'],
-            'first and last name' => ['', 'Don', 'Juan', '', 'Juan, Don'],
-            'email only' => ['', '', '', 'don@example.com', 'don@example.com'],
-            'full name and email' => ['Don Juan', '', '', 'don@example.com', 'Don Juan'],
-        ];
+        yield 'full name only' => ['Don Juan', '', '', '', 'Don Juan'];
+        yield 'first name only' => ['', 'Don', '', '', 'Don'];
+        yield 'last name only' => ['', '', 'Juan', '', 'Juan'];
+        yield 'full and first and last name' => ['Don Juan', 'Don', 'Juan', '', 'Don Juan'];
+        yield 'first and last name' => ['', 'Don', 'Juan', '', 'Juan, Don'];
+        yield 'email only' => ['', '', '', 'don@example.com', 'don@example.com'];
+        yield 'full name and email' => ['Don Juan', '', '', 'don@example.com', 'Don Juan'];
     }
 
-    #[DataProvider('displayNameDataProvider')]
     #[Test]
+    #[DataProvider('displayNameDataProvider')]
     public function getDisplayNameForNonEmptyDataReturnsDisplayName(
         string $fullName,
         string $firstName,
