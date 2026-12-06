@@ -84,7 +84,7 @@ final class FrontendUserRepositoryTest extends FunctionalTestCase
     #[Test]
     public function findOneByUsernameWithMatchReturnsUserWithTheProvidedUsername(): void
     {
-        $this->importCSVDataSet(self::FIXTURES_PATH . '/UserWithUsername.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/findOneByUsername/UserWithUsername.csv');
 
         $username = 'max';
         $result = $this->subject->findOneByUsername($username);
@@ -96,7 +96,7 @@ final class FrontendUserRepositoryTest extends FunctionalTestCase
     #[Test]
     public function findOneByUsernameWithEmptyUsernameReturnsNullEvenForUserWithEmptyUsername(): void
     {
-        $this->importCSVDataSet(self::FIXTURES_PATH . '/UserWithEmptyUsername.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/findOneByUsername/UserWithEmptyUsername.csv');
 
         $result = $this->subject->findOneByUsername('');
 
@@ -114,7 +114,7 @@ final class FrontendUserRepositoryTest extends FunctionalTestCase
     #[Test]
     public function existsWithUsernameWithMatchReturnsTrue(): void
     {
-        $this->importCSVDataSet(self::FIXTURES_PATH . '/UserWithUsername.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/existsWithUsername/UserWithUsername.csv');
 
         $result = $this->subject->existsWithUsername('max');
 
@@ -124,7 +124,7 @@ final class FrontendUserRepositoryTest extends FunctionalTestCase
     #[Test]
     public function existsWithUsernameWithEmptyUsernameReturnsFalseEvenForUserWithEmptyUsername(): void
     {
-        $this->importCSVDataSet(self::FIXTURES_PATH . '/UserWithEmptyUsername.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/existsWithUsername/UserWithEmptyUsername.csv');
 
         $result = $this->subject->existsWithUsername('');
 
