@@ -19,10 +19,15 @@ class FrontendUser extends AbstractEntity
     use ModificationDateTrait;
 
     public const STATUS_NONE = 0;
+
     public const STATUS_STUDENT = 1;
+
     public const STATUS_JOB_SEEKING_FULL_TIME = 2;
+
     public const STATUS_WORKING = 3;
+
     public const STATUS_RETIRED = 4;
+
     public const STATUS_JOB_SEEKING_PART_TIME = 5;
 
     /**
@@ -301,6 +306,7 @@ class FrontendUser extends AbstractEntity
         if ($email === '') {
             throw new \UnexpectedValueException('The email address is empty.', 1735245325);
         }
+
         if (!GeneralUtility::validEmail($email)) {
             throw new \UnexpectedValueException('The email address is invalid.', 1735245456);
         }
