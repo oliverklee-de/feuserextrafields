@@ -3,7 +3,9 @@ includes:
     - phpstan-baseline.neon
 
 parameters:
-  phpVersion: 80100
+  phpVersion:
+    min: 80100 # PHP 8.1.0
+    max: 80599 # PHP 8.5.99
 
   level: 9
 
