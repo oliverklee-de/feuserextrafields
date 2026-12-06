@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 use OliverKlee\FeUserExtraFields\Domain\Model\FrontendUser;
 use OliverKlee\FeUserExtraFields\Domain\Model\Gender;
 use TYPO3\CMS\Core\Utility\ExtensionManagementUtility;
