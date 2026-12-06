@@ -68,10 +68,12 @@ class FrontendUserRepository extends Repository implements DirectPersistInterfac
         if (preg_match('/^\d+$/', $searchTerm) === 1) {
             $matchers[] = $query->equals('uid', (int)$searchTerm);
         }
+
         $escapedSearchTerm = '%' . addcslashes($searchTerm, '_%') . '%';
         foreach (self::SEARCH_FIELDS as $field) {
             $matchers[] = $query->like($field, $escapedSearchTerm);
         }
+
         $query->matching($query->logicalOr(...$matchers));
 
         return $query->execute();
