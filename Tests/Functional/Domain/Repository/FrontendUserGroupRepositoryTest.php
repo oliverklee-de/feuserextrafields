@@ -64,7 +64,7 @@ final class FrontendUserGroupRepositoryTest extends FunctionalTestCase
     #[Test]
     public function findByUidsWithoutMatchesReturnsEmptyArray(): void
     {
-        $this->importCSVDataSet(self::FIXTURES_PATH . '/UserGroup.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/findByUids/UserGroup.csv');
 
         $models = $this->subject->findByUids([2]);
 
@@ -74,7 +74,7 @@ final class FrontendUserGroupRepositoryTest extends FunctionalTestCase
     #[Test]
     public function findByUidsForExistingRecordReturnsMatchingModel(): void
     {
-        $this->importCSVDataSet(self::FIXTURES_PATH . '/UserGroup.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/findByUids/UserGroup.csv');
 
         $models = $this->subject->findByUids([1]);
 
@@ -87,7 +87,7 @@ final class FrontendUserGroupRepositoryTest extends FunctionalTestCase
     #[Test]
     public function findByUidsFindsRecordsOnAnyPage(): void
     {
-        $this->importCSVDataSet(self::FIXTURES_PATH . '/UserGroupOnPage.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/findByUids/UserGroupOnPage.csv');
 
         $models = $this->subject->findByUids([1]);
 
@@ -100,7 +100,7 @@ final class FrontendUserGroupRepositoryTest extends FunctionalTestCase
     #[Test]
     public function findByUidsForForPartialMatchesReturnsOnlyTheMatches(): void
     {
-        $this->importCSVDataSet(self::FIXTURES_PATH . '/UserGroup.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . '/findByUids/UserGroup.csv');
 
         $models = $this->subject->findByUids([1, 2]);
 
