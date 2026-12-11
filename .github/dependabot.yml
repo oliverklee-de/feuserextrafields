@@ -40,43 +40,22 @@ updates:
         update-types:
           - "minor"
           - "patch"
-      typo3/cms:
-        applies-to: version-updates
-        patterns:
-          - "typo3/cms-*"
-        update-types:
-          - "patch"
-      security-updates:
-        applies-to: security-updates
-        patterns:
-          - "phpunit/phpunit"
-          - "typo3/testing-framework"
-          - "symfony/*"
-      symfony:
-        applies-to: version-updates
-        patterns:
-          - "symfony/*"
-        update-types:
-          - "minor"
-          - "patch"
     ignore:
       - dependency-name: "phpstan/*"
-        update-types: [ "version-update:semver-major"]
+        update-types: ["version-update:semver-major"]
       - dependency-name: "phpunit/*"
-        update-types: [ "version-update:semver-major"]
+        update-types: ["version-update:semver-major"]
       - dependency-name: "rector/rector"
-        update-types: [ "version-update:semver-major"]
+        update-types: ["version-update:semver-major"]
       - dependency-name: "saschaegerer/phpstan-typo3"
-        update-types: [ "version-update:semver-major"]
+        update-types: ["version-update:semver-major"]
       - dependency-name: "ssch/*"
-        update-types: [ "version-update:semver-major"]
+        update-types: ["version-update:semver-major"]
       - dependency-name: "symfony/*"
-        update-types: [ "version-update:semver-major"]
       - dependency-name: "typo3/cms-*"
-        update-types: [ "version-update:semver-major"]
       - dependency-name: "typo3/coding-standards"
-        update-types: [ "version-update:semver-major"]
+        update-types: ["version-update:semver-major"]
       - dependency-name: "typo3/testing-framework"
-        update-types: [ "version-update:semver-major"]
+        update-types: ["version-update:semver-major"]
     versioning-strategy: "increase"
     milestone: 39
